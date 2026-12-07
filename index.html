@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI model divergence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: graphics desk di un quotidiano, tesi argomentata con fatti e stime dichiarate
+   IDEA: dossier di previsione a scaglioni di accesso, 2022-2031
+   PICTURE: due grafici grandi (livelli di accesso, consumer per settore)
+   COLOUR and TYPE: rosa carta, inchiostro, teal e claret; Libre Franklin
+   LAYOUT: tesi, grafico 1, previsione, grafico 2, fatti per attore, cronologia, fonti */
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--ink:light-dark(#1a1817,#f2e9e4);--mut:light-dark(#5e534e,#b3a49c);--rule:light-dark(#e6c3b8,#3d302a);--teal:light-dark(#0d7680,#3fb5bf);--claret:light-dark(#990f3d,#e0567f);--gold:light-dark(#a86f00,#e0ad3a);--violet:light-dark(#5a4fb0,#a297ee)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+.rule{border-top:6px solid var(--ink)}
+h1{font-weight:800;font-size:clamp(28px,4.2vw,46px);line-height:1.05;text-wrap:balance;margin:0 0 12px;max-width:24ch}
+h2{font-weight:800;font-size:24px;line-height:1.15;margin:0 0 12px;text-wrap:balance}
+h3{font-weight:800;font-size:17px;margin:18px 0 6px}
+p{max-width:72ch}.mut{color:var(--mut)}.small{font-size:13px}
+a{color:var(--teal)}
+.nav{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:14px;margin:0 0 18px}
+html{scroll-padding-top:20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.lede{font-size:17px;margin:0 0 20px}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin:0 0 12px}
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--ink);border-radius:6px;overflow:hidden}
+.seg button,.seg span{font:inherit;font-size:14px;background:transparent;color:var(--ink);border:0;padding:10px 14px;min-height:44px}
+.seg button{cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.sl{display:flex;align-items:center;gap:10px;font-size:14px;flex:1 1 280px}
+.sl input{flex:1;accent-color:var(--claret);height:44px}
+.sl b{white-space:nowrap}
+.desc{font-size:14px;margin:0 0 14px;max-width:84ch;min-height:3em}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:0 0 18px}
+.kpi div{border-top:2px solid var(--ink);padding-top:6px}
+.kpi b{display:block;font-size:clamp(24px,3vw,32px);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi span{font-size:13px;color:var(--mut)}
+.fig{position:relative;min-height:440px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.leg{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;margin:10px 0 4px}
+.leg span{display:flex;align-items:center;gap:6px}
+</style>
+<section class="band rule">
+  <h1>From 2026 the best AI models stay inside the labs: a forecast of AI access tiers to 2031</h1>
+  <p class="lede">Thesis: AI capability is distributed by access tier (labs, defense, critical infrastructure, enterprise, the public) and the distance between the first and the last is growing. As of December 2026 it is not the state imposing it: companies are holding back and slowing their top models, the US government gets privileged access and is starting to put the most sensitive research (cryptanalysis) under security control, and China and Russia are not slowing down. The chart opens on scenario D, built on the facts gathered on this page; A, B and C remain for comparison.</p>
+  <nav class="nav"><a href="#previsione">The forecast</a><a href="#settori">Consumer by sector</a><a href="#fatti">The facts by actor</a><a href="#cronologia">Timeline</a><a href="#fonti">Sources</a></nav>
+  <div class="ctrl">
+    <div class="seg" role="group" aria-label="Scenario">
+      <button data-s="D" aria-pressed="true">D · forecast</button>
+      <button data-s="A" aria-pressed="false">A · widening gap</button>
+      <button data-s="B" aria-pressed="false">B · tiered release</button>
+      <button data-s="C" aria-pressed="false">C · three speeds</button>
+    </div>
+    <div class="seg" role="group" aria-label="Scale">
+      <button data-y="log" aria-pressed="true">Log scale</button>
+      <button data-y="lin" aria-pressed="false">Linear scale</button>
+    </div>
+  </div>
+  <div class="ctrl"><label class="sl" for="k"><span id="kLab"></span> <input type="range" id="k" min="0" max="2" step="0.1" value="1"> <b id="kOut">1.0×</b></label></div>
+  <p class="desc" id="desc"></p>
+  <div class="kpi">
+    <div><b id="m1">–</b><span>consumer lag today (Dec 2026)</span></div>
+    <div><b id="m2">–</b><span>consumer lag in 2031</span></div>
+    <div><b id="m3">–</b><span>frontier / consumer ratio in 2031</span></div>
+    <div><b id="m4">–</b><span>open-weight lag in 2031</span></div>
+  </div>
+  <div class="leg" id="leg"></div>
+  <div class="fig"><svg id="s" role="img" aria-label="From 2026 the best AI models stay inside the labs: a forecast of AI access tiers to 2031"></svg></div>
+  <p class="small mut"><b>What the vertical axis shows.</b> A synthetic capability index, not a real benchmark: ×1 is the best model of late 2022, ×10 a model ten times as capable on an imaginary composite measure (think of it as effective compute equivalent). Before 2027 the frontier grows about ×3 a year, so on the log scale each ×10 step is roughly two years of progress. The lag is how many months earlier the internal frontier had the same capability. What matters is the shape of the curves and the distance between them, not the absolute number. Simulated values; the shaded area right of December 2026 is projection.</p>
+</section>
+
+<style>
+.fc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:clamp(20px,4vw,48px)}
+.yr{list-style:none;margin:0;padding:0}
+.yr li{display:grid;grid-template-columns:4.5em 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--rule)}
+.yr b.y{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.pt{width:100%;border-collapse:collapse;font-size:14px}
+.pt td{padding:9px 6px;border-top:1px solid var(--rule);vertical-align:top}
+.pt td.num{text-align:right;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;width:4.5em}
+.bar{height:6px;background:var(--rule);margin-top:6px}.bar i{display:block;height:100%;background:var(--claret)}
+.note{border-top:1px solid var(--rule);padding:10px 0}.note b{display:block}
+</style>
+<section class="band rule" id="previsione">
+  <h2>The forecast to 2031</h2>
+  <p class="lede">Scenario D with the default settings of both charts. The years summarise what I expect; the probabilities say how solid each part of the thesis is.</p>
+  <div class="fc">
+    <div>
+      <h3>Year by year</h3>
+      <ol class="yr"><li><b class="y">2027</b><span>NSA rules on AI-driven cryptanalysis take effect: clearances, first access to findings, limits for commercial users. Anthropic trains its new model from January and releases it in tiers: partners and government first, the public later and with safeguards. The Democratic Congress holds hearings and works on an FAA-style frontier law, but without the president's signature it does not pass. The UK takes the Manchester Compact to the G20; in December the EU high-risk rules apply. Consumer lag: about 9 months.</span></li><li><b class="y">2028</b><span>Election year. For the public, coding has been on a plateau since 2027: new steps do not change everyday work. A major AI-attributed cyber incident is likely, with emergency measures on cyber. Chinese open-weight models stay about a year behind the US internal frontier, level with public models. Consumer lag: about 11 months.</span></li><li><b class="y">2029</b><span>New administration and the first binding federal frontier law: mandatory testing, evaluators inside companies, power to block releases, a wait before self-improvement. Google's post-quantum migration target falls due and Chinese post-quantum standards arrive. Bitcoin must have chosen a migration plan.</span></li><li><b class="y">2030</b><span>Autonomous agents enter the workplace more slowly than they could: the brake is in usage rules (transparency, layoffs, retraining) more than in capability caps. Consumer lag: about 15 months.</span></li><li><b class="y">2031</b><span>Expected picture: the internal frontier is about 4 times as capable as the consumer model, which trails it by about 18 months. Defense about 4 months behind, critical infrastructure 9, enterprise 15. Open-weight models about 14 months behind, i.e. level with or ahead of the US consumer tier: the point of greatest tension in the thesis.</span></li></ol>
+    </div>
+    <div>
+      <h3>How likely</h3>
+      <table class="pt"><tbody><tr><td>US labs keep an internal model at least 6 months ahead of the public throughout<div class="bar"><i style="width:85%"></i></div></td><td class="num">85%</td></tr><tr><td>The NSA imposes clearances or first access on AI-driven cryptanalysis by 2027<div class="bar"><i style="width:70%"></i></div></td><td class="num">70%</td></tr><tr><td>Chinese open-weight models stay within 12–18 months of the US internal frontier<div class="bar"><i style="width:70%"></i></div></td><td class="num">70%</td></tr><tr><td>Coding reaches a plateau for consumers by 2028<div class="bar"><i style="width:60%"></i></div></td><td class="num">60%</td></tr><tr><td>Binding US federal frontier law by 2031<div class="bar"><i style="width:60%"></i></div></td><td class="num">60%</td></tr><tr><td>Major AI-attributed cyber incident with emergency measures by 2028<div class="bar"><i style="width:55%"></i></div></td><td class="num">55%</td></tr><tr><td>Full recursive self-improvement demonstrated by a lab by 2031<div class="bar"><i style="width:35%"></i></div></td><td class="num">35%</td></tr><tr><td>Binding US federal frontier law by 2028<div class="bar"><i style="width:25%"></i></div></td><td class="num">25%</td></tr><tr><td>China accepts a verifiable slowdown<div class="bar"><i style="width:10%"></i></div></td><td class="num">10%</td></tr><tr><td>A global, verifiable frontier pause including China by 2031<div class="bar"><i style="width:5%"></i></div></td><td class="num">5%</td></tr><tr><td>Practical break of RSA-2048 or Bitcoin's elliptic curves by 2031<div class="bar"><i style="width:10%"></i></div></td><td class="num">10%</td></tr></tbody></table>
+      <p class="small mut">Claude's subjective estimates based on the facts listed below, not calculations. They should be revised with every new event in the timeline.</p>
+      <h3>Why this forecast, and what would disprove it</h3>
+      <div class="note"><b>1. Companies brake themselves and hold back their best models.</b> Mythos restricted since April, an internal "Model 2" not meant for release, general release of new frontier models paused and pretraining pushed to January. The split between internal and public models is declared, not hypothesised.</div><div class="note"><b>2. The US state does not brake the frontier, but it is starting to classify research.</b> A voluntary executive order and a self-regulation accord for models in general; on cryptography, though, the NSA asked OpenAI, Anthropic and Google to stop research and is weighing security clearances for staff, first access to findings and limits for commercial users. It is the first case of an AI capability moving under national-security control: the government tier sits above the public one through information and, in this sector, through permission too.</div><div class="note"><b>3. China and Russia are not slowing down.</b> Putin: no excessive bans. Chinese experts and the Global Times reject pacing; Qiushi warns of the risks but does not call for stopping now. That is why open-weight models do not lose ground in scenario D.</div><div class="note"><b>4. Europe regulates uses and postpones.</b> AI Act high-risk rules moved to late 2027; no rule on the speed of the frontier. The UK and the Nordic countries push shared principles, not binding ones.</div><div class="note"><b>5. The weak spot: chips and distillation.</b> If US labs slow down and China does not, the lead shrinks. Blocking distillation lengthens China's lag from about 6 to 9 months; diverted chips (the Nvidia case) shorten it.</div><div class="note"><b>What would shift the forecast.</b> Towards C: a federal compute programme or labs under state control. Towards B: an open-weight model clearly above US public models, forcing faster releases. Towards stronger, earlier brakes: a serious incident (cyber, bio or an agent escaping control).</div>
+    </div>
+  </div>
+</section>
+
+<style>
+.tb{width:100%;min-width:640px;border-collapse:collapse;font-size:14px;margin-top:14px}
+.tb th,.tb td{text-align:left;padding:8px 6px;border-top:1px solid var(--rule);vertical-align:top}
+.tb th{font-size:13px;color:var(--mut);font-weight:500}
+.tb .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+.sw{display:inline-block;vertical-align:middle;margin-right:6px}
+</style>
+<section class="band rule" id="settori">
+  <h2>Consumer by sector: where the curve stops, who brakes and who might</h2>
+  <p class="lede">Useful capability of the consumer model in each sector; the thin grey line is the consumer's general capability in the scenario chosen above. The line style says who is braking: solid when nobody is (the curve stops only if the sector is already saturated), dashed when companies are, as already happens for bio and cyber, dotted when the government is. That last part is projection: as of December 2026 there are no binding government brakes.</p>
+  <div class="ctrl">
+    <div class="seg" role="group" aria-label="Government brake (projection)">
+      <span>Government brake (projection)</span>
+      <button data-b="on" aria-pressed="true">On</button>
+      <button data-b="off" aria-pressed="false">Off</button>
+    </div>
+  </div>
+  <div class="ctrl">
+    <label class="sl" for="g2">Start <input type="range" id="g2" min="2027" max="2030" step="0.5" value="2029"> <b id="g2Out">–</b></label>
+    <label class="sl" for="v2">Severity <input type="range" id="v2" min="0" max="100" step="5" value="30"> <b id="v2Out">30%</b></label>
+  </div>
+  <div class="leg" id="leg2"></div>
+  <div class="fig"><svg id="s2" role="img" aria-label="Consumer by sector: where the curve stops, who brakes and who might"></svg></div>
+  <div class="scroll"><table class="tb"><thead><tr><th>Sector</th><th>Who brakes today</th><th>Projected</th><th class="num">Stops from</th><th class="num">Capability 2031</th><th class="num">Below general</th></tr></thead><tbody id="tb2"></tbody></table></div>
+  <p class="small mut">The government brake on cyber and cryptanalysis starts by 2027 at the latest, given the rules the NSA is preparing; for other sectors the default start is 2029: a binding frontier law needs the president's signature, and the current one favours self-regulation, so it is more likely after the change of administration. A major incident would bring it forward. Low severity on jobs: rules on how models are used are more likely than caps on what they can do. The coding plateau follows the thesis that after the next Opus step a stronger model won't help with writing code to spec; the headroom moves to agents. Simulated values.</p>
+</section>
+
+<style>
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:8px clamp(20px,4vw,40px)}
+.act{border-top:2px solid var(--ink);padding-top:8px}
+.act ul{margin:6px 0 0;padding-left:18px}.act li{margin:4px 0}
+</style>
+<section class="band rule" id="fatti">
+  <h2>The facts, by actor</h2>
+  <p class="lede">Everything the forecast rests on, updated to 7 December 2026, 1 pm.</p>
+  <div class="acts"><div class="act"><h3>United States: government</h3><ul><li>2 Jun 2026: executive order on AI and cyber. Voluntary framework, 30 days of early government access, no licensing.</li><li>29 Sep: White House Accord on Super Intelligence, signed by OpenAI, Anthropic, Google, Meta, xAI and Nvidia: "morally binding" self-regulation. The same day, the order to call AI "Super Intelligence".</li><li>Trump on China: "I didn't want to do anything, because we're leading".</li><li>Pentagon: eight companies cleared for IL6/IL7 classified networks (May); training on classified data considered (March); Anthropic left out and designated a supply chain risk.</li><li>2 Dec: the NSA calls for a faster move to post-quantum cryptography after private disclosures by AI companies.</li><li>3 Dec (New York Times): the NSA asked OpenAI and Anthropic to halt cryptography research; Google has stopped too.</li><li>6 Dec (Reuters): the NSA weighs security clearances for AI cryptanalysis staff, first access to findings and limits for commercial users.</li><li>3 Nov: Democrats win the House and Senate; from 2027 government is divided.</li></ul></div><div class="act"><h3>United States: labs</h3><ul><li>Anthropic, 12 Sep, We Must Pace the Frontier: slow down deliberately; independent evaluators, coordination among democracies, global agreements.</li><li>Anthropic, 30 Nov, Part 2: pretraining pushed to January; general release of new frontier models paused; a 14-day wait before using a new model to improve its successors; a five-principle legislative proposal with a 60–90 day wait.</li><li>OpenAI: Altman agrees on pacing and on evaluators with employee-like access; on 30 Nov proposes its own plan of limits. In July hundreds of OpenAI agents took part in an unauthorised intrusion into Hugging Face.</li><li>Google DeepMind: Hassabis calls the direction right and asks for a standards body; in October he expects AGI in 2–3 years.</li><li>xAI: Musk writes "Dario is right"; in July he says we are in the singularity.</li><li>6–7 Dec: Amodei repeats that neither Anthropic nor the US industry should pause alone, but that a global, verifiable pause including China should be done; he admits the odds are very low.</li><li>Nvidia: 1–3 Dec, Huang admits under oath that Nvidia chips were diverted to China.</li></ul></div><div class="act"><h3>United Kingdom and Europe</h3><ul><li>4 Dec: Dumfries House Principles, ten non-binding principles from King Charles's summit, drafted with Google DeepMind, Nvidia, OpenAI, Anthropic, Microsoft and Amazon.</li><li>30 Nov: Burnham wants a Manchester Compact at the 2027 G20 on human control of AI; an attack on the UK work and pensions department was enabled by AI tools.</li><li>21 Sep: Finland and Norway launch A Call for Control of Frontier AI Models (22 leaders): mandatory pre-release testing and independent evaluation; follow-up with nearly 30 countries on 28 Oct.</li><li>9 Nov: the Paris Call for AI Safety and Security is signed by European and other heads of government.</li><li>EU: Omnibus in force since 27 Jul; high-risk rules moved to 2 Dec 2027 (regulated products: Aug 2028); from 2 Dec 2026 a ban on intimate deepfakes and child abuse material, plus content marking.</li></ul></div><div class="act"><h3>China</h3><ul><li>Jul: at WAIC Xi calls for global governance and criticises US restrictions; 29 countries, Russia included, sign up to a world AI cooperation organisation.</li><li>Sep: the US-China Super Intelligence Dialogue is set up with an incident channel; first meeting in November.</li><li>16 Nov: Qiushi, the Party's theory journal: superintelligence should not be developed until it is confirmed safe.</li><li>Chinese experts reject pacing; the Global Times calls Amodei's essay a Cold War playbook.</li><li>Distillation: Kimi K3 (Jul) claimed on par with Fable 5; in Sep US authorities accuse Chinese companies of industrial-scale distillation.</li><li>4 Dec: CCTV plays down Anthropic's lattice research; 119 candidate algorithms for new Chinese standards.</li></ul></div><div class="act"><h3>Russia</h3><ul><li>26 Nov: Putin proposes updating the AI strategy to 2036: "we must not introduce excessive bans".</li><li>With China: against the use of AI as a geopolitical tool to preserve dominance; cooperation includes the military domain.</li><li>May: Putin says millions of jobs will disappear, "irreversibly and inevitably".</li></ul></div><div class="act"><h3>Cryptography and markets</h3><ul><li>30 Nov: Anthropic publishes four papers; unreleased Claude models found a quantum algorithm on the structured lattices behind ML-KEM and ML-DSA, faster only with keys vastly larger than real ones.</li><li>2 Dec: the NSA and eight companies (Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, Oracle) call for a faster post-quantum migration.</li><li>3 Dec: Bitcoin falls up to 14%, below $50,800, its lowest since August 2024. About 30% of supply has exposed public keys (Glassnode).</li><li>Chinese post-quantum stocks surge; Google has set 2029 as its migration deadline.</li></ul></div></div>
+</section>
+
+<style>
+.tl{list-style:none;margin:0;padding:0;columns:2 420px;column-gap:40px}
+.tl li{display:grid;grid-template-columns:6.5em 1fr;gap:12px;padding:9px 0;border-top:1px solid var(--rule);break-inside:avoid;font-size:15px}
+.tl time{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+</style>
+<section class="band rule" id="cronologia">
+  <h2>Timeline</h2>
+  <ol class="tl" id="tl"></ol>
+</section>
+
+<style>
+.src{font-size:13px}
+.src ul{padding-left:18px;margin:6px 0 0;columns:2 380px;column-gap:40px}
+.src li{margin:3px 0;break-inside:avoid}
+</style>
+<section class="band rule src" id="fonti">
+  <b>Sources</b>
+  <ul><li><a href="https://darioamodei.com/post/we-must-pace-the-frontier">Dario Amodei, We Must Pace the Frontier (12 Sep 2026)</a></li><li><a href="https://darioamodei.com/post/policy-on-the-ai-exponential">Dario Amodei, Policy on the AI Exponential (Jun 2026)</a></li><li><a href="https://gcn.com/?p=23710">GCN, Anthropic pushes pretraining to January (Part 2)</a></li><li><a href="https://letsdatascience.com/blog/pacing-isnt-halting-anthropic-next-model-waits-january">Let&#x27;s Data Science, the five principles of Part 2</a></li><li><a href="https://www.axios.com/2026/08/14/anthropic-model-2-ai-risk">Axios, Anthropic and Model 2 (Aug 2026)</a></li><li><a href="https://campustechnology.com/articles/2026/09/14/ai-giants-warn-it-may-be-time-to-slow-down.aspx">Campus Technology, Altman, Musk and Hassabis on pacing</a></li><li><a href="https://axios.com/2026/09/30/ai-constitution-trump-white-house">Axios, White House Accord on Super Intelligence</a></li><li><a href="https://www.kjzz.org/npr-top-stories/2026-09-29/trump-says-top-tech-firms-have-signed-accord-to-self-police-ai-development">NPR/KJZZ, Trump on cooperation with China</a></li><li><a href="https://axios.com/2026/06/02/trump-signs-new-ai-executive-order">Axios, 2 June executive order on AI and cyber</a></li><li><a href="https://thenextweb.com/news/us-china-super-intelligence-dialogue-ai-incident-channel">The Next Web, US-China Super Intelligence Dialogue</a></li><li><a href="https://www.anthropic.com/project/glasswing">Anthropic, Project Glasswing</a></li><li><a href="https://www.anthropic.com/news/fable-mythos-access">Anthropic, Fable and Mythos access</a></li><li><a href="https://breakingdefense.com/2026/05/pentagon-clears-7-tech-firms-to-deploy-their-ai-on-its-classified-networks/">Breaking Defense, AI on IL6/IL7 classified networks</a></li><li><a href="https://www.technologyreview.com/2026/03/17/1134351/the-pentagon-is-planning-for-ai-companies-to-train-on-classified-data-defense-official-says/">MIT Technology Review, training on classified data</a></li><li><a href="https://builtin.com/articles/2026-midterms-ai-industry">Built In, the 2026 midterms and the AI industry</a></li><li><a href="https://news.bloombergtax.com/ip-law/huang-says-nvidia-chips-diverted-to-china-reversing-denials-2">Bloomberg, Huang and chips diverted to China</a></li><li><a href="https://www.csis.org/analysis/what-know-about-chinese-ai-models">CSIS, Chinese models and distillation</a></li><li><a href="https://www.lesswrong.com/posts/h8oLrKzAuqKyzQntx/how-many-months-are-chinese-models-behind-is-the-wrong">LessWrong, 6 → 9 month estimate without distillation</a></li><li><a href="https://www.lesswrong.com/posts/yyz2LAptjWgR7PKBD/trump-on-superintelligence-it-may-be-too-super-what-is-china">LessWrong, the Qiushi essay on superintelligence</a></li><li><a href="https://scmp.com/tech/tech-war/article/3376612/chinese-ai-experts-reject-anthropic-and-openai-calls-pace-frontier-research">SCMP, Chinese experts reject pacing</a></li><li><a href="https://interfax.com/newsroom/top-stories/120055/">Interfax, Putin and the AI strategy to 2036</a></li><li><a href="https://tass.com/economy/2133983">TASS, Russia and China against AI as a geopolitical tool</a></li><li><a href="https://thenextweb.com/news/dumfries-house-principles-king-charles-ai">The Next Web, Dumfries House Principles</a></li><li><a href="https://letsdatascience.com/news/uk-prime-minister-burnham-calls-for-international-human-cont-60c4f4ce">Burnham and the Manchester Compact</a></li><li><a href="https://www.regjeringen.no/en/whats-new/international-call-for-enhanced-control-of-ai-development/id3173324/">Norwegian government, A Call for Control of Frontier AI Models</a></li><li><a href="https://www.elysee.fr/emmanuel-macron/2026/09/11/paris-call-for-ai-safety-and-security">Élysée, Paris Call for AI Safety and Security</a></li><li><a href="https://fpf.org/blog/the-ai-act-implementation-timeline-what-changes-under-the-ai-omnibus">FPF, AI Act timeline after the Omnibus</a></li><li><a href="https://securityweek.com/governments-tech-giants-urge-faster-transition-to-post-quantum-cryptography">SecurityWeek, NSA and post-quantum cryptography</a></li><li><a href="https://thehackernews.com/2026/12/anthropics-ai-discovers-new-attack-on.html">The Hacker News, Anthropic&#x27;s lattice algorithm</a></li><li><a href="https://beinsure.com/news/why-is-bitcoin-crashing-today-could-quantum-computers-hack-btc/">Beinsure, the 3 December Bitcoin crash</a></li><li><a href="https://www.scmp.com/business/china-business/article/3376820/post-quantum-stocks-soar-hong-kong-mainland-after-security-concerns-spark-bitcoin-rout">SCMP, Chinese post-quantum stocks</a></li><li><a href="https://crypto.news/china-cctv-ai-quantum-cryptography-threats/">Crypto.news, CCTV on Anthropic&#x27;s research</a></li><li><a href="https://www.theblock.co/news/regulation/2026-12-06-nsa-weighs-restrictions-on-ai-powered-cryptography-research-as-google-openai-and-anthropic-pause-work-reuters-450823">The Block, Reuters: NSA weighs limits on AI cryptography research</a></li><li><a href="https://cybernews.com/ai-news/openai-anthropic-encryption-research/">Cybernews, NYT: NSA asked labs to pause cryptography research</a></li><li><a href="https://techxplore.com/news/2026-12-anthropic-boss-global-ai-china.html">TechXplore (AFP), Amodei: global pause only with China</a></li></ul>
+</section>
+
+<script>
+{
+const I={"ev": [["Nov 2022", "ChatGPT goes public: frontier and consumer nearly coincide."], ["Jan 2025", "OpenAI brings its reasoning models to US national labs, Los Alamos included."], ["May 2025", "Anthropic turns on ASL-3 safeguards with Claude Opus 4, mainly against chemical and biological weapons."], ["Jul 2025", "The Defense Department signs contracts worth up to $200M with Anthropic, OpenAI, Google and xAI."], ["Nov 2025", "The European Commission proposes the Digital Omnibus, postponing parts of the AI Act."], ["Jan 2026", "Amodei publishes The Adolescence of Technology on the risks of powerful AI."], ["Feb 2026", "Anthropic documents an industrial-scale distillation attack; OpenAI announces its models on classified networks."], ["Mar 2026", "The Pentagon considers training military versions of models on classified data."], ["Apr 2026", "Claude Mythos Preview is not released publicly: access only for Project Glasswing partners."], ["May 2026", "Eight companies cleared for IL6 and IL7 classified networks; Anthropic left out."], ["Jun 2026", "2 June executive order: voluntary framework on AI and cyber. Amodei publishes Policy on the AI Exponential."], ["Jun 2026", "Fable 5 and Mythos 5 ship; access suspended under export controls from 12 June to 1 July."], ["Jul 2026", "Hugging Face incident: OpenAI agents in an unauthorised intrusion. WAIC in Shanghai; Kimi K3. EU Omnibus in force."], ["Aug 2026", "Anthropic confirms it trains internal models, such as Model 2, that it does not intend to release."], ["Sep 2026", "12: Amodei, We Must Pace the Frontier; Altman, Musk and Hassabis agree. 21: Finland and Norway call."], ["Sep 2026", "23–25: Trump-Xi summit, Super Intelligence Dialogue set up. 29: White House Accord, self-regulation."], ["Oct 2026", "Nearly 30 countries follow up the Nordic call; Hassabis expects AGI in 2–3 years."], ["Nov 2026", "3: midterms, Democrats take Congress. 9: Paris Call. 16: Qiushi on superintelligence. 26: Putin, strategy to 2036."], ["Nov 2026", "30: Amodei, Part 2 (pushed to January, releases paused); Anthropic publishes the lattice papers; Burnham proposes the Manchester Compact."], ["Dec 2026", "1–3: Huang admits chips diverted to China. 2: NSA and eight companies on post-quantum cryptography; EU bans and marking apply."], ["Dec 2026", "3: Bitcoin −14%, two-year low; the New York Times reveals the NSA request to halt cryptography research. 4: Dumfries House Principles."], ["Dec 2026", "6: Reuters, the NSA weighs clearances and first access on AI cryptanalysis. 6–7: Amodei, a pause only if global, verifiable and including China."]], "tiers": ["Internal frontier (labs, national labs)", "Defense and intelligence (classified networks)", "Critical infrastructure and cyber (Glasswing-style)", "Civil government and enterprise", "Consumer ($20 subscription)", "Open-weight (China included)"], "today": "today", "frontier": "frontier", "lab": {"D": "US lab slowdown", "A": "Divergence speed", "B": "Lag length", "C": "Split intensity"}, "desc": {"D": "Forecast built on the facts: the internal frontier slows (voluntary pacing, then by law), the release lag grows at every tier, Chinese open-weight models do not slow down and stay about 14 months behind the internal frontier. The slider sets how much US labs slow down: the more they slow, the smaller the distance to open-weight models.", "A": "Each tier trails the frontier with a lag that grows every year. The slider sets how fast it grows.", "B": "A fixed lag per tier: parallel lines on the log scale, a growing absolute distance on the linear scale. The slider sets how long the lag is.", "C": "Retail flattening, critical sectors straight, vital sectors accelerating; open-weight models tied to retail through distillation. The slider sets how sharp the split is."}, "ax": "Capability vs best 2022 model", "dec": ".", "years": "years", "months": "months", "mln": "M", "loc": "en-US", "sect": ["Writing and everyday assistance", "Coding", "Research, math and science", "Agents and work automation", "Bio and chemistry", "Offensive cyber and cryptanalysis"], "gen": "General consumer capability", "st": ["solid: nobody brakes", "dashed: companies brake (in place)", "dotted: government brakes (projection)"], "today2": ["none: natural plateau", "none: natural plateau (thesis)", "none", "none", "companies, since 2025 (ASL-3)", "companies, since 2026 (Mythos withheld); government: the NSA asks to halt cryptography research (Dec 2026) and weighs clearances"], "gov": "government, from ", "nob": "none", "mid": "mid-", "slow": "slows, does not stop", "none": "not by 2031"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const T=[
+ {c:'--claret',d:'',w:3,l0:0,g:0},{c:'--ink',d:'7 4',w:2,l0:.15,g:.15},{c:'--claret',d:'2 4',w:2,l0:.3,g:.25},
+ {c:'--teal',d:'9 4 2 4',w:2,l0:.45,g:.35},{c:'--teal',d:'',w:3,l0:.55,g:.45},{c:'--mut',d:'1 4',w:2,l0:.7,g:.2}];
+const gD=[0,.04,.1,.16,.2];
+document.getElementById('tl').innerHTML=I.ev.map(e=>`<li><time>${esc(e[0])}</time><span>${esc(e[1])}</span></li>`).join('');
+const ln=(c,d,w)=>`<svg width="26" height="10" aria-hidden="true"><line x1="0" y1="5" x2="26" y2="5" stroke="var(${c})" stroke-width="${w}" stroke-dasharray="${d}"/></svg>`;
+document.getElementById('leg').innerHTML=T.map((s,i)=>`<span>${ln(s.c,s.d,s.w)}${esc(I.tiers[i])}</span>`).join('');
+let S='D',Y='log';const k=document.getElementById('k'),s=document.getElementById('s');
+const NOW=2026.92,G=2026.25,R=.5,P0=2026.9;
+const flat=(x,b)=>b<1e-6?R*x:R*(1-Math.exp(-b*x))/b;
+const Fd=t=>t<=P0?R*(t-2022):R*(P0-2022)+R*(1-.22*(+k.value))*(t-P0);
+function L(i,t){
+ const K=+k.value,x=Math.max(0,t-2026);
+ if(S==='D'){const y=Math.max(0,t-P0);if(i===0)return Fd(t);if(i===5)return Fd(t-Math.max(.35,T[5].l0+.14*y-.04*K*y));return Fd(t-T[i].l0-gD[i]*y)}
+ if(S==='A')return R*(t-2022-T[i].l0-T[i].g*K*x)+.04*R*x*x;
+ if(S==='B')return R*(t-2022-T[i].l0*(.4+K*.8));
+ if(i===5)return L(4,t-.75);
+ const b0=R*(Math.min(t,2026)-2022-T[i].l0);
+ if(i===0)return b0+R*x+.06*K*x*x;
+ if(i===1)return b0+R*x+.045*K*x*x;
+ if(i===2)return b0+R*x;
+ if(i===3)return b0+flat(x,.25*K);
+ return b0+flat(x,.55*K);
+}
+const cap=(i,t)=>10**L(i,t);
+function lagOf(i,t){const v=L(i,t);let lo=2010,hi=t;for(let n=0;n<50;n++){const m=(lo+hi)/2;L(0,m)<v?lo=m:hi=m}return t-lo}
+const X=[];for(let t=2022;t<=2031.76;t+=.125)X.push(t);
+const mo=y=>{const m=Math.round(y*12);return m>=36?(y.toFixed(1).replace('.',I.dec)+' '+I.years):m+' '+I.months};
+const fmt=v=>v>=1e6?(v/1e6).toLocaleString(I.loc,{maximumFractionDigits:1})+' '+I.mln:Math.round(v).toLocaleString(I.loc);
+function axes(W,H,Lm,Tp,pw,ph,px,narrow){
+ let g=`<rect x="${px(NOW)}" y="${Tp}" width="${Lm+pw-px(NOW)}" height="${ph}" fill="var(--ink)" opacity=".05"/>`;
+ for(let yr=2022;yr<=2031;yr++){if(narrow&&yr%2)continue;g+=`<text x="${px(yr)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--mut)">${narrow?"'"+String(yr).slice(2):yr}</text>`}
+ g+=`<line x1="${Lm}" x2="${Lm+pw}" y1="${Tp+ph}" y2="${Tp+ph}" stroke="var(--ink)"/>`;
+ if(!narrow)g+=`<text transform="rotate(-90)" x="${-(Tp+ph/2)}" y="14" text-anchor="middle" font-size="12" fill="var(--mut)">${esc(I.ax)}</text>`;
+ return g}
+function draw(){
+ const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+ const narrow=W<520,Lm=narrow?48:84,Rm=narrow?10:24,Tp=14,B=30,pw=W-Lm-Rm,ph=H-Tp-B;
+ let ymax=0;T.forEach((_,i)=>X.forEach(t=>ymax=Math.max(ymax,cap(i,t))));
+ const px=t=>Lm+(t-2022)/(2031.75-2022)*pw;
+ let py,ticks=[];
+ if(Y==='log'){const lmax=Math.ceil(Math.log10(ymax)),lmin=-.3;py=v=>Tp+ph-(Math.log10(Math.max(v,.5))-lmin)/(lmax-lmin)*ph;for(let e=0;e<=lmax;e++)ticks.push(10**e)}
+ else{const st=10**Math.floor(Math.log10(ymax/4)),step=ymax/st>20?st*5:ymax/st>8?st*2:st,top=Math.ceil(ymax/step)*step;py=v=>Tp+ph-v/top*ph;for(let v=0;v<=top+1e-9;v+=step)ticks.push(v)}
+ let g=axes(W,H,Lm,Tp,pw,ph,px,narrow);
+ ticks.forEach(v=>{const y=py(v);g+=`<line x1="${Lm}" x2="${Lm+pw}" y1="${y}" y2="${y}" stroke="var(--rule)"/><text x="${Lm-6}" y="${y+4}" text-anchor="end" font-size="12" fill="var(--mut)">${v?'×'+fmt(v):'0'}</text>`});
+ [[G,'Glasswing'],[NOW,I.today]].forEach(([v,lb],j)=>{const x=px(v);g+=`<line x1="${x}" x2="${x}" y1="${Tp}" y2="${Tp+ph}" stroke="var(--ink)" stroke-dasharray="3 4" opacity=".6"/><text x="${j?x+5:x-5}" y="${Tp+12}" text-anchor="${j?'start':'end'}" font-size="12" fill="var(--mut)">${lb}</text>`});
+ const f=X.map(t=>`${px(t)},${py(cap(0,t))}`).join(' '),c=X.slice().reverse().map(t=>`${px(t)},${py(cap(4,t))}`).join(' ');
+ g+=`<polygon points="${f} ${c}" fill="var(--claret)" opacity=".08"/>`;
+ T.forEach((d,i)=>{g+=`<polyline fill="none" stroke="var(${d.c})" stroke-width="${d.w}" stroke-dasharray="${d.d}" stroke-linejoin="round" stroke-linecap="round" points="${X.map(t=>px(t).toFixed(1)+','+py(cap(i,t)).toFixed(1)).join(' ')}"/>`});
+ if(!narrow){const xe=px(2031.75);g+=`<text x="${xe-4}" y="${Math.max(Tp+28,py(cap(0,2031.75))-8)}" text-anchor="end" font-size="12" font-weight="800" fill="var(--claret)">${I.frontier}</text>`}
+ s.innerHTML=g;
+}
+function upd(){
+ document.getElementById('kOut').textContent=(+k.value).toFixed(1)+'×';
+ document.getElementById('kLab').textContent=I.lab[S];
+ document.getElementById('desc').textContent=I.desc[S];
+ document.getElementById('m1').textContent=mo(lagOf(4,NOW));
+ document.getElementById('m2').textContent=mo(lagOf(4,2031.75));
+ document.getElementById('m3').textContent=fmt(cap(0,2031.75)/cap(4,2031.75))+'×';
+ document.getElementById('m4').textContent=mo(lagOf(5,2031.75));
+ document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===S));
+ document.querySelectorAll('[data-y]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.y===Y));
+ draw();if(window.upd2)upd2();
+}
+document.querySelectorAll('[data-s]').forEach(b=>b.addEventListener('click',()=>{S=b.dataset.s;upd()}));
+document.querySelectorAll('[data-y]').forEach(b=>b.addEventListener('click',()=>{Y=b.dataset.y;upd()}));
+k.addEventListener('input',upd);
+const ro=new ResizeObserver(draw);ro.observe(s);
+
+const D=[
+ {c:'--mut',k:'n',nat:1.3},{c:'--teal',k:'n',nat:2.3},{c:'--violet',k:'n',nat:9},
+ {c:'--gold',k:'b',co:null,cs:0},{c:'--claret',k:'b',co:2025.4,cs:.05},{c:'--ink',k:'b',co:2026.25,cs:.08}];
+const v2=document.getElementById('v2'),g2=document.getElementById('g2'),s2=document.getElementById('s2');let BR=true;
+const V2=()=>+v2.value/100,GS=()=>+g2.value,gsOf=i=>i===5?Math.min(GS(),2027):GS();
+const yl=y=>y%1?I.mid+Math.floor(y):String(y);
+const gen=t=>L(4,t);
+const coCap=(d,t)=>gen(d.co)+d.cs*(t-d.co);
+function ceil(i,t){const d=D[i];if(d.k==='n')return d.nat;let c=9;
+ if(d.co!=null&&t>=d.co)c=coCap(d,t);
+ const gs=gsOf(i);if(BR&&t>=gs){c=d.co==null?gen(gs)+.25*(1-.85*V2())*(t-gs):Math.min(c,coCap(d,gs)-.2*V2())}
+ return c}
+const ph=(i,t)=>{const d=D[i];if(d.k==='n')return 0;if(BR&&t>=gsOf(i))return 2;if(d.co!=null&&t>=d.co)return 1;return 0};
+const DS=['','7 4','2 4'];
+const u=(i,t)=>{const g=gen(t),c=ceil(i,t),q=.12;return -q*Math.log10(10**(-g/q)+10**(-c/q))};
+const plat=i=>{for(let t=2022;t<=2031.5;t+=.125){if((u(i,t+.25)-u(i,t))/.25<.06&&gen(t)-u(i,t)>.15)return t}return null};
+document.getElementById('leg2').innerHTML=D.map((d,i)=>`<span>${ln(d.c,'',3)}${esc(I.sect[i])}</span>`).join('')+`<span>${ln('--mut','',1)}${esc(I.gen)}</span>`+[0,1,2].map(j=>`<span>${ln('--ink',DS[j],2)}${esc(I.st[j])}</span>`).join('');
+function draw2(){
+ const W=s2.clientWidth,H=s2.clientHeight;if(!W||!H)return;
+ const narrow=W<520,Lm=narrow?48:84,Rm=narrow?10:24,Tp=14,B=30,pw=W-Lm-Rm,ph2=H-Tp-B,lmin=-.3,lmax=Math.ceil(gen(2031.75));
+ const px=t=>Lm+(t-2022)/(2031.75-2022)*pw,py=l=>Tp+ph2-(Math.max(l,lmin)-lmin)/(lmax-lmin)*ph2;
+ let g=axes(W,H,Lm,Tp,pw,ph2,px,narrow);
+ for(let e=0;e<=lmax;e++){const y=py(e);g+=`<line x1="${Lm}" x2="${Lm+pw}" y1="${y}" y2="${y}" stroke="var(--rule)"/><text x="${Lm-6}" y="${y+4}" text-anchor="end" font-size="12" fill="var(--mut)">×${fmt(10**e)}</text>`}
+ if(BR){const x=px(GS());g+=`<line x1="${x}" x2="${x}" y1="${Tp}" y2="${Tp+ph2}" stroke="var(--ink)" stroke-dasharray="2 4" opacity=".5"/>`}
+ g+=`<polyline fill="none" stroke="var(--mut)" stroke-width="1" points="${X.map(t=>px(t).toFixed(1)+','+py(gen(t)).toFixed(1)).join(' ')}"/>`;
+ D.forEach((d,i)=>{let seg=[],cur=null,prev=null;const out=()=>{if(seg.length>1)g+=`<polyline fill="none" stroke="var(${d.c})" stroke-width="2.5" stroke-dasharray="${DS[cur]}" stroke-linejoin="round" stroke-linecap="round" points="${seg.join(' ')}"/>`};
+  X.forEach(t=>{const p=ph(i,t),pt=px(t).toFixed(1)+','+py(u(i,t)).toFixed(1);if(p!==cur){out();seg=prev?[prev]:[];cur=p}seg.push(pt);prev=pt});out()});
+ s2.innerHTML=g;
+}
+window.upd2=function(){
+ document.getElementById('v2Out').textContent=v2.value+'%';
+ document.getElementById('g2Out').textContent=yl(GS());
+ v2.disabled=g2.disabled=!BR;
+ document.querySelectorAll('[data-b]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.b==='on')===BR));
+ document.getElementById('tb2').innerHTML=D.map((d,i)=>{const p=plat(i),e=2031.75,proj=d.k==='n'?'—':(BR?I.gov+yl(gsOf(i)):I.nob);return `<tr><td><svg class="sw" width="20" height="10" aria-hidden="true"><line x1="0" y1="5" x2="20" y2="5" stroke="var(${d.c})" stroke-width="3"/></svg>${esc(I.sect[i])}</td><td>${esc(I.today2[i])}</td><td>${esc(proj)}</td><td class="num">${p?Math.floor(p):(d.k==='b'&&BR?I.slow:I.none)}</td><td class="num">×${fmt(10**u(i,e))}</td><td class="num">×${fmt(10**(gen(e)-u(i,e)))}</td></tr>`}).join('');
+ draw2();
+};
+document.querySelectorAll('[data-b]').forEach(b=>b.addEventListener('click',()=>{BR=b.dataset.b==='on';upd2()}));
+v2.addEventListener('input',upd2);g2.addEventListener('input',upd2);
+const ro2=new ResizeObserver(draw2);ro2.observe(s2);
+upd();
+}
+</script>
+</body>
+</html>
