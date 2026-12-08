@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI model divergence</title>
+<title>The Withheld Frontier</title>
 <meta name="description" content="AI capability is distributed by access tier, from labs to the public, and the gap keeps growing. An interactive forecast to 2031 with scenarios, probabilities, facts by actor and sources.">
 <link rel="canonical" href="https://12vac.github.io/ai-access-forecast/">
 <link rel="alternate" hreflang="en" href="https://12vac.github.io/ai-access-forecast/">
@@ -11,7 +11,7 @@
 <link rel="alternate" hreflang="x-default" href="https://12vac.github.io/ai-access-forecast/">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://12vac.github.io/ai-access-forecast/">
-<meta property="og:title" content="From 2026 the best AI models stay inside the labs: a forecast of AI access tiers to 2031">
+<meta property="og:title" content="The Withheld Frontier">
 <meta property="og:description" content="AI capability is distributed by access tier, from labs to the public, and the gap keeps growing. An interactive forecast to 2031 with scenarios, probabilities, facts by actor and sources.">
 <meta property="og:image" content="https://12vac.github.io/ai-access-forecast/og-en.png">
 <meta property="og:image:width" content="1200">
@@ -20,18 +20,13 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="it_IT">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="From 2026 the best AI models stay inside the labs: a forecast of AI access tiers to 2031">
+<meta name="twitter:title" content="The Withheld Frontier">
 <meta name="twitter:description" content="AI capability is distributed by access tier, from labs to the public, and the gap keeps growing. An interactive forecast to 2031 with scenarios, probabilities, facts by actor and sources.">
 <meta name="twitter:image" content="https://12vac.github.io/ai-access-forecast/og-en.png">
 <meta name="twitter:image:alt" content="Chart: the AI frontier pulls away from consumer models after 2026">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: graphics desk di un quotidiano, tesi argomentata con fatti e stime dichiarate
-   IDEA: dossier di previsione a scaglioni di accesso, 2022-2031
-   PICTURE: due grafici grandi (livelli di accesso, consumer per settore)
-   COLOUR and TYPE: rosa carta, inchiostro, teal e claret; Libre Franklin
-   LAYOUT: tesi, grafico 1, previsione, grafico 2, fatti per attore, cronologia, fonti */
 :root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--ink:light-dark(#1a1817,#f2e9e4);--mut:light-dark(#5e534e,#b3a49c);--rule:light-dark(#e6c3b8,#3d302a);--teal:light-dark(#0d7680,#3fb5bf);--claret:light-dark(#990f3d,#e0567f);--gold:light-dark(#a86f00,#e0ad3a);--violet:light-dark(#5a4fb0,#a297ee)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -52,6 +47,7 @@ html{scroll-padding-top:20px}
 
 <style>
 .lede{font-size:17px;margin:0 0 20px}
+.kick{font-size:14px;font-weight:500;color:var(--claret);letter-spacing:.02em;margin:0 0 10px}
 .ctrl{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin:0 0 12px}
 .seg{display:flex;flex-wrap:wrap;border:1px solid var(--ink);border-radius:6px;overflow:hidden}
 .seg button,.seg span{font:inherit;font-size:14px;background:transparent;color:var(--ink);border:0;padding:10px 14px;min-height:44px}
@@ -71,8 +67,9 @@ html{scroll-padding-top:20px}
 .leg span{display:flex;align-items:center;gap:6px}
 </style>
 <section class="band rule">
-  <h1>From 2026 the best AI models stay inside the labs: a forecast of AI access tiers to 2031</h1>
-  <p class="lede">Thesis: AI capability is distributed by access tier (labs, defense, critical infrastructure, enterprise, the public) and the distance between the first and the last is growing. As of December 2026 it is not the state imposing it: companies are holding back and slowing their top models, the US government gets privileged access and is starting to put the most sensitive research (cryptanalysis) under security control, and China and Russia are not slowing down. The chart opens on scenario D, built on the facts gathered on this page; A, B and C remain for comparison.</p>
+  <p class="kick">Forecast · AI access tiers, 2022–2031</p>
+  <h1>The Withheld Frontier</h1>
+  <p class="lede">AI capability reaches users in tiers: labs, defense and intelligence, critical infrastructure, enterprise, the public. The distance between the first tier and the last is growing. As of December 2026 the brake is mostly voluntary: US labs are withholding and pacing their top models, the US government is gaining privileged access and has begun to bring the most sensitive research (AI-driven cryptanalysis) under security control, and China and Russia are not slowing down. The model makes two feedback effects explicit: a restriction in one jurisdiction can shift development to another (reflexivity), and the tools built around a model (the harness) change how much of its capability users actually get. Scenario D is the central forecast; A, B and C are kept for comparison.</p>
   <nav class="nav"><a href="#previsione">The forecast</a><a href="#settori">Consumer by sector</a><a href="#fatti">The facts by actor</a><a href="#cronologia">Timeline</a><a href="#fonti">Sources</a><a href="it/" hreflang="it" lang="it">Italiano</a></nav>
   <div class="ctrl">
     <div class="seg" role="group" aria-label="Scenario">
@@ -86,17 +83,25 @@ html{scroll-padding-top:20px}
       <button data-y="lin" aria-pressed="false">Linear scale</button>
     </div>
   </div>
-  <div class="ctrl"><label class="sl" for="k"><span id="kLab"></span> <input type="range" id="k" min="0" max="2" step="0.1" value="1"> <b id="kOut">1.0×</b></label></div>
+  <div class="ctrl"><label class="sl" for="k"><span id="kLab"></span> <input type="range" id="k" min="0" max="2" step="0.1" value="1"> <b id="kOut">1.0×</b></label><label class="sl" for="rf">Reflexivity <input type="range" id="rf" min="0" max="1" step="0.1" value="0.5"> <b id="rfOut">0.5</b></label></div>
+  <div class="ctrl">
+    <div class="seg" role="group" aria-label="Harness"><span>Harness</span><button data-h="on" aria-pressed="true">On</button><button data-h="off" aria-pressed="false">Off</button></div>
+    <label class="sl" for="hg">Harness gain by 2031 <input type="range" id="hg" min="0" max="0.6" step="0.05" value="0.3"> <b id="hgOut">×2</b></label>
+    <label class="sl" for="in">Adoption lag <input type="range" id="in" min="0" max="12" step="1" value="3"> <b id="inOut">3</b></label>
+  </div>
   <p class="desc" id="desc"></p>
   <div class="kpi">
     <div><b id="m1">–</b><span>consumer lag today (Dec 2026)</span></div>
     <div><b id="m2">–</b><span>consumer lag in 2031</span></div>
     <div><b id="m3">–</b><span>frontier / consumer ratio in 2031</span></div>
     <div><b id="m4">–</b><span>open-weight lag in 2031</span></div>
+    <div><b id="m5">–</b><span>effective consumer lag in 2031 (with harness)</span></div>
+    <div><b id="m6">–</b><span>global frontier in 2031 vs no US slowdown</span></div>
   </div>
   <div class="leg" id="leg"></div>
-  <div class="fig"><svg id="s" role="img" aria-label="From 2026 the best AI models stay inside the labs: a forecast of AI access tiers to 2031"></svg></div>
+  <div class="fig"><svg id="s" role="img" aria-label="Capability by access tier, 2022–2031: internal frontier, defense, critical infrastructure, enterprise, consumer and open-weight models"></svg></div>
   <p class="small mut"><b>What the vertical axis shows.</b> A synthetic capability index, not a real benchmark: ×1 is the best model of late 2022, ×10 a model ten times as capable on an imaginary composite measure (think of it as effective compute equivalent). Before 2027 the frontier grows about ×3 a year, so on the log scale each ×10 step is roughly two years of progress. The lag is how many months earlier the internal frontier had the same capability. What matters is the shape of the curves and the distance between them, not the absolute number. Simulated values; the shaded area right of December 2026 is projection.</p>
+  <p class="small mut"><b>Thin lines: effective capability.</b> The model plus the harness available at that date (tools, agents, memory, integrations). The harness gain is the multiplier it adds by 2031, building up steadily from 2023; consumer and open-weight users adopt a new model only after the adoption lag, and open-weight ecosystems get each harness improvement a year later. The labs use the same harness, so it lifts every tier: it narrows the effective lag only by as much as it improves while the consumer waits for a model, and the adoption lag widens it. With the default settings the two roughly offset. <b>Reflexivity</b> applies to scenario D: half of open-weight progress tracks the US frontier (distillation, published research) and slows with it; the other half is independent and is accelerated by the US slowdown in proportion to this setting.</p>
 </section>
 
 <style>
@@ -116,14 +121,14 @@ html{scroll-padding-top:20px}
   <div class="fc">
     <div>
       <h3>Year by year</h3>
-      <ol class="yr"><li><b class="y">2027</b><span>NSA rules on AI-driven cryptanalysis take effect: clearances, first access to findings, limits for commercial users. Anthropic trains its new model from January and releases it in tiers: partners and government first, the public later and with safeguards. The Democratic Congress holds hearings and works on an FAA-style frontier law, but without the president's signature it does not pass. The UK takes the Manchester Compact to the G20; in December the EU high-risk rules apply. Consumer lag: about 9 months.</span></li><li><b class="y">2028</b><span>Election year. For the public, coding has been on a plateau since 2027: new steps do not change everyday work. A major AI-attributed cyber incident is likely, with emergency measures on cyber. Chinese open-weight models stay about a year behind the US internal frontier, level with public models. Consumer lag: about 11 months.</span></li><li><b class="y">2029</b><span>New administration and the first binding federal frontier law: mandatory testing, evaluators inside companies, power to block releases, a wait before self-improvement. Google's post-quantum migration target falls due and Chinese post-quantum standards arrive. Bitcoin must have chosen a migration plan.</span></li><li><b class="y">2030</b><span>Autonomous agents enter the workplace more slowly than they could: the brake is in usage rules (transparency, layoffs, retraining) more than in capability caps. Consumer lag: about 15 months.</span></li><li><b class="y">2031</b><span>Expected picture: the internal frontier is about 4 times as capable as the consumer model, which trails it by about 18 months. Defense about 4 months behind, critical infrastructure 9, enterprise 15. Open-weight models about 14 months behind, i.e. level with or ahead of the US consumer tier: the point of greatest tension in the thesis.</span></li></ol>
+      <ol class="yr"><li><b class="y">2027</b><span>NSA rules on AI-driven cryptanalysis take effect: clearances, first access to findings, limits for commercial users. Anthropic trains its new model from January and releases it in tiers: partners and government first, the public later and with safeguards. The Democratic Congress holds hearings and works on an FAA-style frontier law, but without the president's signature it does not pass. The UK takes the Manchester Compact to the G20; in December the EU high-risk rules apply. Consumer lag: about 9 months.</span></li><li><b class="y">2028</b><span>Election year. For the public, coding has been on a plateau since 2027: new steps do not change everyday work. A major AI-attributed cyber incident is likely, with emergency measures on cyber. Chinese open-weight models stay about a year behind the US internal frontier, level with public models. Consumer lag: about 11 months.</span></li><li><b class="y">2029</b><span>New administration and the first binding federal frontier law: mandatory testing, evaluators inside companies, power to block releases, a wait before self-improvement. Google's post-quantum migration target falls due and Chinese post-quantum standards arrive. Bitcoin must have chosen a migration plan.</span></li><li><b class="y">2030</b><span>Autonomous agents enter the workplace more slowly than they could: the brake is in usage rules (transparency, layoffs, retraining) more than in capability caps. Consumer lag: about 15 months.</span></li><li><b class="y">2031</b><span>Expected picture: the internal frontier is about 4 times as capable as the consumer model, which trails it by about 18 months. Defense about 4 months behind, critical infrastructure 9, enterprise 15. Open-weight models about 14 months behind, i.e. ahead of the US consumer tier in raw capability: the point of greatest tension in the thesis. Counting harness and adoption lag, the consumer's effective lag is about 19 months: the harness raises what everyone can do but does not close the gap, and ecosystem lock-in limits how much of the open-weight lead turns into actual use.</span></li></ol>
     </div>
     <div>
       <h3>How likely</h3>
-      <table class="pt"><tbody><tr><td>US labs keep an internal model at least 6 months ahead of the public throughout<div class="bar"><i style="width:85%"></i></div></td><td class="num">85%</td></tr><tr><td>The NSA imposes clearances or first access on AI-driven cryptanalysis by 2027<div class="bar"><i style="width:70%"></i></div></td><td class="num">70%</td></tr><tr><td>Chinese open-weight models stay within 12–18 months of the US internal frontier<div class="bar"><i style="width:70%"></i></div></td><td class="num">70%</td></tr><tr><td>Coding reaches a plateau for consumers by 2028<div class="bar"><i style="width:60%"></i></div></td><td class="num">60%</td></tr><tr><td>Binding US federal frontier law by 2031<div class="bar"><i style="width:60%"></i></div></td><td class="num">60%</td></tr><tr><td>Major AI-attributed cyber incident with emergency measures by 2028<div class="bar"><i style="width:55%"></i></div></td><td class="num">55%</td></tr><tr><td>Full recursive self-improvement demonstrated by a lab by 2031<div class="bar"><i style="width:35%"></i></div></td><td class="num">35%</td></tr><tr><td>Binding US federal frontier law by 2028<div class="bar"><i style="width:25%"></i></div></td><td class="num">25%</td></tr><tr><td>China accepts a verifiable slowdown<div class="bar"><i style="width:10%"></i></div></td><td class="num">10%</td></tr><tr><td>A global, verifiable frontier pause including China by 2031<div class="bar"><i style="width:5%"></i></div></td><td class="num">5%</td></tr><tr><td>Practical break of RSA-2048 or Bitcoin's elliptic curves by 2031<div class="bar"><i style="width:10%"></i></div></td><td class="num">10%</td></tr></tbody></table>
+      <table class="pt"><tbody><tr><td>US labs keep an internal model at least 6 months ahead of the public throughout<div class="bar"><i style="width:85%"></i></div></td><td class="num">85%</td></tr><tr><td>The NSA imposes clearances or first access on AI-driven cryptanalysis by 2027<div class="bar"><i style="width:70%"></i></div></td><td class="num">70%</td></tr><tr><td>Chinese open-weight models stay within 12–18 months of the US internal frontier<div class="bar"><i style="width:70%"></i></div></td><td class="num">70%</td></tr><tr><td>Coding reaches a plateau for consumers by 2028<div class="bar"><i style="width:60%"></i></div></td><td class="num">60%</td></tr><tr><td>Binding US federal frontier law by 2031<div class="bar"><i style="width:60%"></i></div></td><td class="num">60%</td></tr><tr><td>Major AI-attributed cyber incident with emergency measures by 2028<div class="bar"><i style="width:55%"></i></div></td><td class="num">55%</td></tr><tr><td>Full recursive self-improvement demonstrated by a lab by 2031<div class="bar"><i style="width:35%"></i></div></td><td class="num">35%</td></tr><tr><td>Binding US federal frontier law by 2028<div class="bar"><i style="width:25%"></i></div></td><td class="num">25%</td></tr><tr><td>China accepts a verifiable slowdown<div class="bar"><i style="width:10%"></i></div></td><td class="num">10%</td></tr><tr><td>Practical break of RSA-2048 or Bitcoin's elliptic curves by 2031<div class="bar"><i style="width:10%"></i></div></td><td class="num">10%</td></tr><tr><td>A global, verifiable frontier pause including China by 2031<div class="bar"><i style="width:5%"></i></div></td><td class="num">5%</td></tr></tbody></table>
       <p class="small mut">Claude's subjective estimates based on the facts listed below, not calculations. They should be revised with every new event in the timeline.</p>
       <h3>Why this forecast, and what would disprove it</h3>
-      <div class="note"><b>1. Companies brake themselves and hold back their best models.</b> Mythos restricted since April, an internal "Model 2" not meant for release, general release of new frontier models paused and pretraining pushed to January. The split between internal and public models is declared, not hypothesised.</div><div class="note"><b>2. The US state does not brake the frontier, but it is starting to classify research.</b> A voluntary executive order and a self-regulation accord for models in general; on cryptography, though, the NSA asked OpenAI, Anthropic and Google to stop research and is weighing security clearances for staff, first access to findings and limits for commercial users. It is the first case of an AI capability moving under national-security control: the government tier sits above the public one through information and, in this sector, through permission too.</div><div class="note"><b>3. China and Russia are not slowing down.</b> Putin: no excessive bans. Chinese experts and the Global Times reject pacing; Qiushi warns of the risks but does not call for stopping now. That is why open-weight models do not lose ground in scenario D.</div><div class="note"><b>4. Europe regulates uses and postpones.</b> AI Act high-risk rules moved to late 2027; no rule on the speed of the frontier. The UK and the Nordic countries push shared principles, not binding ones.</div><div class="note"><b>5. The weak spot: chips and distillation.</b> If US labs slow down and China does not, the lead shrinks. Blocking distillation lengthens China's lag from about 6 to 9 months; diverted chips (the Nvidia case) shorten it.</div><div class="note"><b>What would shift the forecast.</b> Towards C: a federal compute programme or labs under state control. Towards B: an open-weight model clearly above US public models, forcing faster releases. Towards stronger, earlier brakes: a serious incident (cyber, bio or an agent escaping control).</div>
+      <div class="note"><b>1. Companies brake themselves and hold back their best models.</b> Mythos restricted since April, an internal "Model 2" not meant for release, general release of new frontier models paused and pretraining pushed to January. The split between internal and public models is declared, not hypothesised.</div><div class="note"><b>2. The US state does not brake the frontier, but it is starting to classify research.</b> A voluntary executive order and a self-regulation accord for models in general; on cryptography, though, the NSA asked OpenAI, Anthropic and Google to stop research and is weighing security clearances for staff, first access to findings and limits for commercial users. It is the first case of an AI capability moving under national-security control: the government tier sits above the public one through information and, in this sector, through permission too.</div><div class="note"><b>3. China and Russia are not slowing down.</b> Putin: no excessive bans. Chinese experts and the Global Times reject pacing; Qiushi warns of the risks but does not call for stopping now. That is why open-weight models do not lose ground in scenario D.</div><div class="note"><b>4. Europe regulates uses and postpones.</b> AI Act high-risk rules moved to late 2027; no rule on the speed of the frontier. The UK and the Nordic countries push shared principles, not binding ones.</div><div class="note"><b>5. The weak spot: chips and distillation.</b> If US labs slow down and China does not, the lead shrinks. Blocking distillation lengthens China's lag from about 6 to 9 months; diverted chips (the Nvidia case) shorten it.</div><div class="note"><b>6. Restrictions are reflexive.</b> A US slowdown does not lower capability one-for-one elsewhere. Restricting releases mainly starves distillation and slows open-weight models; restricting research mainly displaces it, through capital, talent and competitive urgency. In the model, a strong US slowdown combined with high reflexivity lets open-weight models catch up with the US internal frontier: capability moves rather than shrinks.</div><div class="note"><b>7. The harness adds capability and inertia.</b> Tools, agents and integrations keep raising what consumers and professionals can do even when model releases pause. But the labs use the same harness, so it lifts every tier rather than closing the gap, and each new model takes months to become capability in actual use. In the model the two effects roughly cancel: the effective consumer lag stays close to the raw lag. Users are also tied to their ecosystem, so parity in raw capability is not parity in use; harnesses are easier to copy than weights, so that advantage erodes.</div><div class="note"><b>What would shift the forecast.</b> Towards C: a federal compute programme or labs under state control. Towards B: an open-weight model clearly above US public models, forcing faster releases. Towards redistribution: Chinese labs releasing frontier-level open weights while US labs keep pacing. Towards stronger, earlier brakes: a serious incident (cyber, bio or an agent escaping control).</div><div class="note"><b>Limits of the model.</b> The US does not react to a Chinese catch-up (there is no reverse loop); compute constraints are folded into the independent open-weight growth rate; the sector chart shows model capability without the harness.</div>
     </div>
   </div>
 </section>
@@ -189,7 +194,7 @@ html{scroll-padding-top:20px}
 
 <script>
 {
-const I={"ev": [["Nov 2022", "ChatGPT goes public: frontier and consumer nearly coincide."], ["Jan 2025", "OpenAI brings its reasoning models to US national labs, Los Alamos included."], ["May 2025", "Anthropic turns on ASL-3 safeguards with Claude Opus 4, mainly against chemical and biological weapons."], ["Jul 2025", "The Defense Department signs contracts worth up to $200M with Anthropic, OpenAI, Google and xAI."], ["Nov 2025", "The European Commission proposes the Digital Omnibus, postponing parts of the AI Act."], ["Jan 2026", "Amodei publishes The Adolescence of Technology on the risks of powerful AI."], ["Feb 2026", "Anthropic documents an industrial-scale distillation attack; OpenAI announces its models on classified networks."], ["Mar 2026", "The Pentagon considers training military versions of models on classified data."], ["Apr 2026", "Claude Mythos Preview is not released publicly: access only for Project Glasswing partners."], ["May 2026", "Eight companies cleared for IL6 and IL7 classified networks; Anthropic left out."], ["Jun 2026", "2 June executive order: voluntary framework on AI and cyber. Amodei publishes Policy on the AI Exponential."], ["Jun 2026", "Fable 5 and Mythos 5 ship; access suspended under export controls from 12 June to 1 July."], ["Jul 2026", "Hugging Face incident: OpenAI agents in an unauthorised intrusion. WAIC in Shanghai; Kimi K3. EU Omnibus in force."], ["Aug 2026", "Anthropic confirms it trains internal models, such as Model 2, that it does not intend to release."], ["Sep 2026", "12: Amodei, We Must Pace the Frontier; Altman, Musk and Hassabis agree. 21: Finland and Norway call."], ["Sep 2026", "23–25: Trump-Xi summit, Super Intelligence Dialogue set up. 29: White House Accord, self-regulation."], ["Oct 2026", "Nearly 30 countries follow up the Nordic call; Hassabis expects AGI in 2–3 years."], ["Nov 2026", "3: midterms, Democrats take Congress. 9: Paris Call. 16: Qiushi on superintelligence. 26: Putin, strategy to 2036."], ["Nov 2026", "30: Amodei, Part 2 (pushed to January, releases paused); Anthropic publishes the lattice papers; Burnham proposes the Manchester Compact."], ["Dec 2026", "1–3: Huang admits chips diverted to China. 2: NSA and eight companies on post-quantum cryptography; EU bans and marking apply."], ["Dec 2026", "3: Bitcoin −14%, two-year low; the New York Times reveals the NSA request to halt cryptography research. 4: Dumfries House Principles."], ["Dec 2026", "6: Reuters, the NSA weighs clearances and first access on AI cryptanalysis. 6–7: Amodei, a pause only if global, verifiable and including China."]], "tiers": ["Internal frontier (labs, national labs)", "Defense and intelligence (classified networks)", "Critical infrastructure and cyber (Glasswing-style)", "Civil government and enterprise", "Consumer ($20 subscription)", "Open-weight (China included)"], "today": "today", "frontier": "frontier", "lab": {"D": "US lab slowdown", "A": "Divergence speed", "B": "Lag length", "C": "Split intensity"}, "desc": {"D": "Forecast built on the facts: the internal frontier slows (voluntary pacing, then by law), the release lag grows at every tier, Chinese open-weight models do not slow down and stay about 14 months behind the internal frontier. The slider sets how much US labs slow down: the more they slow, the smaller the distance to open-weight models.", "A": "Each tier trails the frontier with a lag that grows every year. The slider sets how fast it grows.", "B": "A fixed lag per tier: parallel lines on the log scale, a growing absolute distance on the linear scale. The slider sets how long the lag is.", "C": "Retail flattening, critical sectors straight, vital sectors accelerating; open-weight models tied to retail through distillation. The slider sets how sharp the split is."}, "ax": "Capability vs best 2022 model", "dec": ".", "years": "years", "months": "months", "mln": "M", "loc": "en-US", "sect": ["Writing and everyday assistance", "Coding", "Research, math and science", "Agents and work automation", "Bio and chemistry", "Offensive cyber and cryptanalysis"], "gen": "General consumer capability", "st": ["solid: nobody brakes", "dashed: companies brake (in place)", "dotted: government brakes (projection)"], "today2": ["none: natural plateau", "none: natural plateau (thesis)", "none", "none", "companies, since 2025 (ASL-3)", "companies, since 2026 (Mythos withheld); government: the NSA asks to halt cryptography research (Dec 2026) and weighs clearances"], "gov": "government, from ", "nob": "none", "mid": "mid-", "slow": "slows, does not stop", "none": "not by 2031"};
+const I={"ev": [["Nov 2022", "ChatGPT goes public: frontier and consumer nearly coincide."], ["Jan 2025", "OpenAI brings its reasoning models to US national labs, Los Alamos included."], ["May 2025", "Anthropic turns on ASL-3 safeguards with Claude Opus 4, mainly against chemical and biological weapons."], ["Jul 2025", "The Defense Department signs contracts worth up to $200M with Anthropic, OpenAI, Google and xAI."], ["Nov 2025", "The European Commission proposes the Digital Omnibus, postponing parts of the AI Act."], ["Jan 2026", "Amodei publishes The Adolescence of Technology on the risks of powerful AI."], ["Feb 2026", "Anthropic documents an industrial-scale distillation attack; OpenAI announces its models on classified networks."], ["Mar 2026", "The Pentagon considers training military versions of models on classified data."], ["Apr 2026", "Claude Mythos Preview is not released publicly: access only for Project Glasswing partners."], ["May 2026", "Eight companies cleared for IL6 and IL7 classified networks; Anthropic left out."], ["Jun 2026", "2 June executive order: voluntary framework on AI and cyber. Amodei publishes Policy on the AI Exponential."], ["Jun 2026", "Fable 5 and Mythos 5 ship; access suspended under export controls from 12 June to 1 July."], ["Jul 2026", "Hugging Face incident: OpenAI agents in an unauthorised intrusion. WAIC in Shanghai; Kimi K3. EU Omnibus in force."], ["Aug 2026", "Anthropic confirms it trains internal models, such as Model 2, that it does not intend to release."], ["Sep 2026", "12: Amodei, We Must Pace the Frontier; Altman, Musk and Hassabis agree. 21: Finland and Norway call."], ["Sep 2026", "23–25: Trump-Xi summit, Super Intelligence Dialogue set up. 29: White House Accord, self-regulation."], ["Oct 2026", "Nearly 30 countries follow up the Nordic call; Hassabis expects AGI in 2–3 years."], ["Nov 2026", "3: midterms, Democrats take Congress. 9: Paris Call. 16: Qiushi on superintelligence. 26: Putin, strategy to 2036."], ["Nov 2026", "30: Amodei, Part 2 (pushed to January, releases paused); Anthropic publishes the lattice papers; Burnham proposes the Manchester Compact."], ["Dec 2026", "1–3: Huang admits chips diverted to China. 2: NSA and eight companies on post-quantum cryptography; EU bans and marking apply."], ["Dec 2026", "3: Bitcoin −14%, two-year low; the New York Times reveals the NSA request to halt cryptography research. 4: Dumfries House Principles."], ["Dec 2026", "6: Reuters, the NSA weighs clearances and first access on AI cryptanalysis. 6–7: Amodei, a pause only if global, verifiable and including China."]], "tiers": ["Internal frontier (labs, national labs)", "Defense and intelligence (classified networks)", "Critical infrastructure and cyber (Glasswing-style)", "Civil government and enterprise", "Consumer ($20 subscription)", "Open-weight (China included)"], "today": "today", "frontier": "frontier", "lab": {"D": "US research slowdown", "A": "Divergence speed", "B": "Lag length", "C": "Split intensity"}, "desc": {"D": "Central forecast: the internal frontier slows (voluntary pacing, then by law) and the release lag grows at every tier. Open-weight progress is half coupled to the US frontier and half independent. The first slider sets how much US labs slow their research; the second, how much that slowdown accelerates development elsewhere. At high values of both, capability is redistributed rather than reduced.", "A": "Each tier trails the frontier with a lag that grows every year. The slider sets how fast it grows.", "B": "A fixed lag per tier: parallel lines on the log scale, a growing absolute distance on the linear scale. The slider sets how long the lag is.", "C": "Retail flattening, critical sectors straight, vital sectors accelerating; open-weight models tied to retail through distillation. The slider sets how sharp the split is."}, "ax": "Capability vs best 2022 model", "dec": ".", "years": "years", "months": "months", "mln": "M", "loc": "en-US", "ahead": "ahead", "month1": "month", "eff": "Thin lines: effective capability (model + harness)", "sect": ["Writing and everyday assistance", "Coding", "Research, math and science", "Agents and work automation", "Bio and chemistry", "Offensive cyber and cryptanalysis"], "gen": "General consumer capability", "st": ["solid: nobody brakes", "dashed: companies brake (in place)", "dotted: government brakes (projection)"], "today2": ["none: natural plateau", "none: natural plateau (thesis)", "none", "none", "companies, since 2025 (ASL-3)", "companies, since 2026 (Mythos withheld); government: the NSA asks to halt cryptography research (Dec 2026) and weighs clearances"], "gov": "government, from ", "nob": "none", "mid": "mid-", "slow": "slows, does not stop", "none": "not by 2031"};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const T=[
  {c:'--claret',d:'',w:3,l0:0,g:0},{c:'--ink',d:'7 4',w:2,l0:.15,g:.15},{c:'--claret',d:'2 4',w:2,l0:.3,g:.25},
@@ -197,14 +202,19 @@ const T=[
 const gD=[0,.04,.1,.16,.2];
 document.getElementById('tl').innerHTML=I.ev.map(e=>`<li><time>${esc(e[0])}</time><span>${esc(e[1])}</span></li>`).join('');
 const ln=(c,d,w)=>`<svg width="26" height="10" aria-hidden="true"><line x1="0" y1="5" x2="26" y2="5" stroke="var(${c})" stroke-width="${w}" stroke-dasharray="${d}"/></svg>`;
-document.getElementById('leg').innerHTML=T.map((s,i)=>`<span>${ln(s.c,s.d,s.w)}${esc(I.tiers[i])}</span>`).join('');
+document.getElementById('leg').innerHTML=T.map((s,i)=>`<span>${ln(s.c,s.d,s.w)}${esc(I.tiers[i])}</span>`).join('')+`<span>${ln('--teal','',1.5)}${esc(I.eff)}</span>`;
 let S='D',Y='log';const k=document.getElementById('k'),s=document.getElementById('s');
 const NOW=2026.92,G=2026.25,R=.5,P0=2026.9;
 const flat=(x,b)=>b<1e-6?R*x:R*(1-Math.exp(-b*x))/b;
-const Fd=t=>t<=P0?R*(t-2022):R*(P0-2022)+R*(1-.22*(+k.value))*(t-P0);
+let KO=null;const Kv=()=>KO??+k.value;
+const rfE=document.getElementById('rf'),hgE=document.getElementById('hg'),inE=document.getElementById('in');let HN=true;
+// DL: share of open-weight progress coupled to the US frontier (distillation, published research)
+// RCN: independent open-weight growth rate (log10 units/yr, compute-limited); SL: US slowdown per slider unit
+const DL=.5,RCN=.29,SL=.22;
+const Fd=t=>t<=P0?R*(t-2022):R*(P0-2022)+R*(1-SL*Kv())*(t-P0);
 function L(i,t){
- const K=+k.value,x=Math.max(0,t-2026);
- if(S==='D'){const y=Math.max(0,t-P0);if(i===0)return Fd(t);if(i===5)return Fd(t-Math.max(.35,T[5].l0+.14*y-.04*K*y));return Fd(t-T[i].l0-gD[i]*y)}
+ const K=Kv(),x=Math.max(0,t-2026);
+ if(S==='D'){const y=Math.max(0,t-P0);if(i===0)return Fd(t);if(i===5){const g=DL*R*(1-SL*K)+(1-DL)*(RCN+(+rfE.value)*SL*K*R);return t<=P0?Fd(t-T[5].l0):Fd(P0-T[5].l0)+g*y}return Fd(t-T[i].l0-gD[i]*y)}
  if(S==='A')return R*(t-2022-T[i].l0-T[i].g*K*x)+.04*R*x*x;
  if(S==='B')return R*(t-2022-T[i].l0*(.4+K*.8));
  if(i===5)return L(4,t-.75);
@@ -216,9 +226,14 @@ function L(i,t){
  return b0+flat(x,.55*K);
 }
 const cap=(i,t)=>10**L(i,t);
+// harness: gain added to every tier at the same date, rising linearly from 2023 to the set value in late 2031 (open-weight ecosystems 1 year later);
+// consumer and open-weight users adopt a new model only after the adoption lag
+const Hh=(t,d)=>Math.max(0,(+hgE.value)*(t-2023-d)/8.75);
+const E=(i,t)=>L(i,t-(i?(+inE.value)/12:0))+Hh(t,i===5?1:0);
+function effLag(i,t){const v=E(i,t);let lo=2010,hi=t;for(let n=0;n<50;n++){const m=(lo+hi)/2;E(0,m)<v?lo=m:hi=m}return t-lo}
 function lagOf(i,t){const v=L(i,t);let lo=2010,hi=t;for(let n=0;n<50;n++){const m=(lo+hi)/2;L(0,m)<v?lo=m:hi=m}return t-lo}
 const X=[];for(let t=2022;t<=2031.76;t+=.125)X.push(t);
-const mo=y=>{const m=Math.round(y*12);return m>=36?(y.toFixed(1).replace('.',I.dec)+' '+I.years):m+' '+I.months};
+const mo=y=>{const m=Math.round(y*12);if(m<=0)return I.ahead;return m>=36?(y.toFixed(1).replace('.',I.dec)+' '+I.years):m+' '+I.months};
 const fmt=v=>v>=1e6?(v/1e6).toLocaleString(I.loc,{maximumFractionDigits:1})+' '+I.mln:Math.round(v).toLocaleString(I.loc);
 function axes(W,H,Lm,Tp,pw,ph,px,narrow){
  let g=`<rect x="${px(NOW)}" y="${Tp}" width="${Lm+pw-px(NOW)}" height="${ph}" fill="var(--ink)" opacity=".05"/>`;
@@ -229,7 +244,7 @@ function axes(W,H,Lm,Tp,pw,ph,px,narrow){
 function draw(){
  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
  const narrow=W<520,Lm=narrow?48:84,Rm=narrow?10:24,Tp=14,B=30,pw=W-Lm-Rm,ph=H-Tp-B;
- let ymax=0;T.forEach((_,i)=>X.forEach(t=>ymax=Math.max(ymax,cap(i,t))));
+ let ymax=0;T.forEach((_,i)=>X.forEach(t=>ymax=Math.max(ymax,cap(i,t))));if(HN)[0,4,5].forEach(i=>X.forEach(t=>ymax=Math.max(ymax,10**E(i,t))));
  const px=t=>Lm+(t-2022)/(2031.75-2022)*pw;
  let py,ticks=[];
  if(Y==='log'){const lmax=Math.ceil(Math.log10(ymax)),lmin=-.3;py=v=>Tp+ph-(Math.log10(Math.max(v,.5))-lmin)/(lmax-lmin)*ph;for(let e=0;e<=lmax;e++)ticks.push(10**e)}
@@ -240,6 +255,9 @@ function draw(){
  const f=X.map(t=>`${px(t)},${py(cap(0,t))}`).join(' '),c=X.slice().reverse().map(t=>`${px(t)},${py(cap(4,t))}`).join(' ');
  g+=`<polygon points="${f} ${c}" fill="var(--claret)" opacity=".08"/>`;
  T.forEach((d,i)=>{g+=`<polyline fill="none" stroke="var(${d.c})" stroke-width="${d.w}" stroke-dasharray="${d.d}" stroke-linejoin="round" stroke-linecap="round" points="${X.map(t=>px(t).toFixed(1)+','+py(cap(i,t)).toFixed(1)).join(' ')}"/>`});
+ if(HN){const ep=i=>X.map(t=>px(t).toFixed(1)+','+py(10**E(i,t)).toFixed(1)).join(' ');
+  g+=`<polygon points="${X.map(t=>px(t).toFixed(1)+','+py(cap(4,t)).toFixed(1)).join(' ')} ${X.slice().reverse().map(t=>px(t).toFixed(1)+','+py(10**E(4,t)).toFixed(1)).join(' ')}" fill="var(--teal)" opacity=".12"/>`;
+  [[0,'--claret'],[4,'--teal'],[5,'--mut']].forEach(([i,c])=>{g+=`<polyline fill="none" stroke="var(${c})" stroke-width="1.5" stroke-linejoin="round" points="${ep(i)}"/>`})}
  if(!narrow){const xe=px(2031.75);g+=`<text x="${xe-4}" y="${Math.max(Tp+28,py(cap(0,2031.75))-8)}" text-anchor="end" font-size="12" font-weight="800" fill="var(--claret)">${I.frontier}</text>`}
  s.innerHTML=g;
 }
@@ -251,13 +269,22 @@ function upd(){
  document.getElementById('m2').textContent=mo(lagOf(4,2031.75));
  document.getElementById('m3').textContent=fmt(cap(0,2031.75)/cap(4,2031.75))+'×';
  document.getElementById('m4').textContent=mo(lagOf(5,2031.75));
+ document.getElementById('m5').textContent=HN?mo(effLag(4,2031.75)):'–';
+ {const t2=2031.75,cur=Math.max(L(0,t2),L(5,t2));KO=0;const base=Math.max(L(0,t2),L(5,t2));KO=null;
+  document.getElementById('m6').textContent=S!=='D'?'–':(cur>=base-1e-9?'0%':'−'+Math.round((1-10**(cur-base))*100)+'%')}
+ document.getElementById('rfOut').textContent=(+rfE.value).toFixed(1);rfE.disabled=S!=='D';
+ document.getElementById('hgOut').textContent='×'+(10**(+hgE.value)).toLocaleString(I.loc,{maximumFractionDigits:1});
+ document.getElementById('inOut').textContent=inE.value+' '+(+inE.value===1?I.month1:I.months);
+ hgE.disabled=inE.disabled=!HN;
+ document.querySelectorAll('[data-h]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.h==='on')===HN));
  document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===S));
  document.querySelectorAll('[data-y]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.y===Y));
  draw();if(window.upd2)upd2();
 }
 document.querySelectorAll('[data-s]').forEach(b=>b.addEventListener('click',()=>{S=b.dataset.s;upd()}));
 document.querySelectorAll('[data-y]').forEach(b=>b.addEventListener('click',()=>{Y=b.dataset.y;upd()}));
-k.addEventListener('input',upd);
+k.addEventListener('input',upd);rfE.addEventListener('input',upd);hgE.addEventListener('input',upd);inE.addEventListener('input',upd);
+document.querySelectorAll('[data-h]').forEach(b=>b.addEventListener('click',()=>{HN=b.dataset.h==='on';upd()}));
 const ro=new ResizeObserver(draw);ro.observe(s);
 
 const D=[
